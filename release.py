@@ -28,17 +28,17 @@ def tag(raw_version, raw_description, push):
         print(f"\nTag staged, remember to push with the following:\n git push origin {version}")
 
 def format_version(raw_version: str):
-    if (raw_version == None):
+    if (raw_version is None):
         raise Exception("Version is required")
     try:
         semver.Version.parse(raw_version)
         return f"v{raw_version}"
     except ValueError:
-        raise Exception("Version provided is not a valid semantic version.")
+        raise Exception("Version provided is not a valid semantic version.") from None
 
 
 def format_description(raw_description, version):
-    if (raw_description == None):
+    if (raw_description is None):
         return f"{version}"
     return f"{version} - {raw_description}"
 

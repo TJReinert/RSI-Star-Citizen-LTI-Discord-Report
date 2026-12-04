@@ -1,0 +1,68 @@
+[
+ {
+  "embeds": [
+   {
+    "title": "Warbond Hyūn",
+    "url": "https://robertsspaceindustries.com/pledge/Standalone-Ships/Hy-n-Warbond",
+    "color": 5814783,
+    "fields": [
+     {
+      "name": "Price",
+      "value": "$200.00",
+      "inline": true
+     },
+     {
+      "name": "Type",
+      "value": "Ship",
+      "inline": true
+     }
+    ],
+    "image": {
+     "url": "https://robertsspaceindustries.com/i/aa1a7046139122af2e0ded6334938bb57a6e8889/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResezCxfR5qtRCctNXNXTE3a1XjKzWHy1cQ6)/source.webp"
+    }
+   },
+   {
+    "title": "Warbond Skylark",
+    "url": "https://robertsspaceindustries.com/pledge/Standalone-Ships/Skylark-Warbond",
+    "color": 5814783,
+    "fields": [
+     {
+      "name": "Price",
+      "value": "$40.00",
+      "inline": true
+     },
+     {
+      "name": "Type",
+      "value": "Ship",
+      "inline": true
+     }
+    ],
+    "image": {
+     "url": "https://robertsspaceindustries.com/i/db28bf3dbfae91e49c9871e32d179542df4046a3/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjepHCATSczV4ENGrMBXzXAHT25yV6Jy1G)/source.webp"
+    }
+   },
+   {
+    "title": "Warbond Marauder",
+    "url": "https://robertsspaceindustries.com/pledge/Standalone-Ships/Marauder-Warbond",
+    "color": 5814783,
+    "fields": [
+     {
+      "name": "Price",
+      "value": "$135.00",
+      "inline": true
+     },
+     {
+      "name": "Type",
+      "value": "Ship",
+      "inline": true
+     }
+    ],
+    "image": {
+     "url": "https://robertsspaceindustries.com/i/bb192e09148cc7494011efe9aefff296c3d63658/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResiqaqbABo8oenwJypruvc7nqjav4TWbTcr)/source.webp"
+    }
+   }
+  ],
+  "attachments": [],
+  "content": "<@&123> The below ships are on sale with Life Time Insurance (LTI).\n_ _"
+ }
+]
