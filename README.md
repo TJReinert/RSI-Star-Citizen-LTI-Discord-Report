@@ -23,3 +23,23 @@ I setup a python lambda function and have an event triggered on the last day of 
 | Variable      | Description |
 | ----------- | ----------- |
 | dryrun      | If true, logs output to console       |
+
+### **Lambda settings**
+Each run makes ~2 RSI requests per store page (8 pages today) plus one Discord post per 10 ships, sequentially.
+The AWS default timeout of a few seconds is too tight: set the function timeout to **60 seconds**.
+Discord allows at most 10 embeds per message, so more than 10 ships are sent as several messages.
+
+## **Development**
+```
+pip install -r requirements-dev.txt
+ruff check .
+pytest --cov=lambda_function      # offline contract tests, no network
+pytest -m live                    # hits the real RSI API (also runs weekly in CI)
+```
+- `tests/fixtures/rsi/` holds trimmed real RSI responses; `tests/schemas/` describes the fields the Lambda reads.
+- Payload snapshot changed on purpose? `UPDATE_SNAPSHOTS=1 pytest`.
+- Refresh fixtures: run the **Live contract** workflow manually with `capture` ticked, download the artifact, then
+  `python tests/tools/trim_fixtures.py <artifact dir> tests/fixtures/rsi`.
+- CI (`ci.yml`) runs lint + tests on every push/PR. Releases (tags `v*`) only build if the tests pass.
+- A failing weekly **Live contract** run opens a `live-contract` issue: RSI changed its API, so fix the parser and fixtures.
+

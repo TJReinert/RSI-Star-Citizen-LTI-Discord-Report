@@ -1,0 +1,279 @@
+[
+ {
+  "data": {
+   "store": {
+    "search": {
+     "count": 10,
+     "resources": [
+      {
+       "slug": "2s78y7ttxvu2h",
+       "name": "Dragonfly Black",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Dragonfly-Black",
+       "price": {
+        "amount": 4000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/5a901643a007b7942e4611d0b261a26e101db362/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjZQewVomQpXvwXKoXGdunoVvb3eMgTMFk)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Dragonfly Black"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "09rh8efp7eqeu",
+       "name": "Golem",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Golem",
+       "price": {
+        "amount": 6000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/e1e7334c6431074b3b295fa47a486ce3895cf994/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjj8dgiqtN8h49B6RM8nTgNVucDRFxBWjG)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Golem"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "4wex3j1dx6w3w",
+       "name": "Mule",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Mule",
+       "price": {
+        "amount": 4500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/18053b7fef84490413c1fe4d5f37caff9e8c41bf/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResiezGSjHFPc7wzdrE3gbMMUbisGDLHwnw8)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Mule"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "gs5aoue1akz87",
+       "name": "Vulture",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Vulture",
+       "price": {
+        "amount": 17500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/b157ebfbd6b5bbfe5996db720941302a26ba054c/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjUF9qY3uqsGaMw72UHyo74hwmH98t5NdU)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Vulture"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Aeroview Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "me7kt19w574vu",
+       "name": "Hyūn",
+       "subtitle": "Standalone Ships",
+       "isWarbond": true,
+       "url": "/pledge/Standalone-Ships/Hy-n-Warbond",
+       "price": {
+        "amount": 20000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/aa1a7046139122af2e0ded6334938bb57a6e8889/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResezCxfR5qtRCctNXNXTE3a1XjKzWHy1cQ6)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Hyūn"
+        },
+        {
+         "name": "Lifetime Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "r3030c8b2apiz",
+       "name": "Hyūn",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Hy-n",
+       "price": {
+        "amount": 22000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/aa1a7046139122af2e0ded6334938bb57a6e8889/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResezCxfR5qtRCctNXNXTE3a1XjKzWHy1cQ6)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Hyūn"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "9vyn0edx7a2df",
+       "name": "Syulen",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Syulen",
+       "price": {
+        "amount": 7000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/14e9cd78f16f6c93ffa9eeadcb4646424a907e67/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseTTAwUuBkKnhTW3jW8ayQX7mp3BKiLn4W)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Syulen"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "s1br7mcq5io2b",
+       "name": "Skylark",
+       "subtitle": "Standalone Ships",
+       "isWarbond": true,
+       "url": "/pledge/Standalone-Ships/Skylark-Warbond",
+       "price": {
+        "amount": 4000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/db28bf3dbfae91e49c9871e32d179542df4046a3/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjepHCATSczV4ENGrMBXzXAHT25yV6Jy1G)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Skylark"
+        },
+        {
+         "name": "Lifetime Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "zyyhhnfasoorz",
+       "name": "Marauder",
+       "subtitle": "Standalone Ships",
+       "isWarbond": true,
+       "url": "/pledge/Standalone-Ships/Marauder-Warbond",
+       "price": {
+        "amount": 13500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/bb192e09148cc7494011efe9aefff296c3d63658/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResiqaqbABo8oenwJypruvc7nqjav4TWbTcr)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Marauder"
+        },
+        {
+         "name": "Lifetime Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "ozwhtqmkwy25s",
+       "name": "Liberator - 2 Year",
+       "subtitle": "Standalone Ships",
+       "isWarbond": true,
+       "url": "/pledge/Standalone-Ships/Liberator-2-Year-Warbond",
+       "price": {
+        "amount": 52500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/afbc88536d4a9d7b5fe461353bd0fdd21f706cc1/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskwAtUNACSYTqBbkh9qGMUfgorF11CigHt)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Liberator"
+        },
+        {
+         "name": "Virgil Tailwind ‘Anvil’ Flight Suit"
+        },
+        {
+         "name": "Virgil Tailwind ‘Anvil’ Helmet"
+        },
+        {
+         "name": "24 Month Insurance"
+        },
+        {
+         "name": "VFG Industrial Hangar"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+]

@@ -9,6 +9,22 @@ graphql_uri = f"{base_uri}/graphql"
 webhook_uri = os.environ.get('DISCORD_WEBHOOK_URL')
 discord_message_mention = os.environ.get('DISCORD_MENTION_ROLE_ID')
 
+HTTP_TIMEOUT_SECONDS = 10
+MAX_PAGES = 50
+PAGE_LIMIT = 10
+DISCORD_MAX_EMBEDS = 10  # Discord rejects (400) messages with more than 10 embeds
+NO_SHIPS_MESSAGE = "There are not currently any ships on sale with LTI."
+
+RSI_HEADERS = {
+    'accept': '*/*',
+    'accept-language': 'en-US,en;q=0.9',
+    'content-type': 'application/json'
+}
+DISCORD_HEADERS = {
+    'content-type': 'application/json',
+    'User-Agent': 'Mozilla/5.0 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11'
+}
+
 ship_ignore_list = [
     'Ultimate Explorer Pack'
 ]
@@ -50,101 +66,89 @@ def data_to_bytes(obj):
     return str(json.dumps(obj)).encode("utf-8")
 
 
-def get_lti_pledge_ships_page(page=1) -> [ShipSaleNotificationDetails]:
-    print(f"Fetching page number {page}")
-    limit = 10
+def _post_json(url, payload, headers):
+    request = urllib.request.Request(method="POST", url=url, headers=headers, data=data_to_bytes(payload))
+    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_SECONDS) as response:
+        return response.read()
 
-    ship_payload = _create_ship_query_payload(page=page, limit=limit)
-    response = urllib.request.urlopen(urllib.request.Request(
-        method="POST",
-        url=graphql_uri,
-        headers={
-            'accept': '*/*',
-            'accept-language': 'en-US,en;q=0.9',
-            'content-type': 'application/json'
-        },
-        data=data_to_bytes(ship_payload)
-    ))
+
+def _graphql_data(raw, what):
+    """Parse a GraphQL response and fail loudly on errors, so a broken API is never reported as 'no ships'."""
+    body = json.loads(raw)
+    if not isinstance(body, list) or not body:
+        raise RuntimeError(f"Unexpected RSI response for {what}: {str(body)[:200]}")
+    for datum in body:
+        if datum.get('errors'):
+            raise RuntimeError(f"RSI returned GraphQL errors for {what}: {str(datum['errors'])[:300]}")
+    return body
+
+
+def get_lti_pledge_ships_page() -> [ShipSaleNotificationDetails]:
+    """Walks every page of the store listing and returns all ships that include Lifetime Insurance."""
+    lti_ships: [ShipSaleNotificationDetails] = []
+    for page in range(1, MAX_PAGES + 1):
+        page_ships, is_last = _fetch_page(page)
+        lti_ships.extend(page_ships)
+        if is_last:
+            return lti_ships
+    raise RuntimeError(f"Pagination did not finish after {MAX_PAGES} pages")
+
+
+def _fetch_page(page):
+    print(f"Fetching page number {page}")
+    raw = _post_json(graphql_uri, _create_ship_query_payload(page=page, limit=PAGE_LIMIT), RSI_HEADERS)
 
     all_ship_slugs: [str] = []
     is_last = True
-    for datum in json.loads(response.read()):
-        if datum['data'] is not None:
-            if datum['data']['store'] is not None:
-                if datum['data']['store']['listing'] is not None:
-                    listing = datum['data']['store']['listing']
-                    if listing['resources'] is not None:
-                        resources = listing['resources']
-                        for ship in resources:
-                            if ship is not None:
-                                if ship['slug']:
-                                    all_ship_slugs.append(ship['slug'])
-                    count = listing['count']
-                    total = listing['totalCount']
-                    count_so_far = limit * (page - 1) + count
-                    if count_so_far < total:
-                        is_last = False
+    found_listing = False
+    for datum in _graphql_data(raw, f"listing page {page}"):
+        listing = ((datum.get('data') or {}).get('store') or {}).get('listing')
+        if listing is None:
+            continue
+        found_listing = True
+        for ship in listing.get('resources') or []:
+            if ship and ship.get('slug'):
+                all_ship_slugs.append(ship['slug'])
+        count = listing.get('count') or 0
+        total = listing.get('totalCount') or 0
+        # count == 0 means an empty page: stop rather than loop forever on bad totals.
+        if count > 0 and PAGE_LIMIT * (page - 1) + count < total:
+            is_last = False
 
+    if page == 1 and not found_listing:
+        raise RuntimeError("RSI listing response did not contain store.listing")
+
+    if not all_ship_slugs:
+        return [], is_last
+
+    raw = _post_json(graphql_uri, _create_ship_buying_options_query_payload(all_ship_slugs), RSI_HEADERS)
+    return _parse_lti_ships(_graphql_data(raw, f"buying options page {page}"), len(all_ship_slugs)), is_last
+
+
+def _parse_lti_ships(body, expected_count) -> [ShipSaleNotificationDetails]:
     lti_ships: [ShipSaleNotificationDetails] = []
-    if len(all_ship_slugs) > 0:
-        ship_purchase_options_payload = _create_ship_buying_options_query_payload(all_ship_slugs)
-
-        response = urllib.request.urlopen(urllib.request.Request(
-            method="POST",
-            url=graphql_uri,
-            headers={
-                'accept': '*/*',
-                'accept-language': 'en-US,en;q=0.9',
-                'content-type': 'application/json'
-            },
-            data=data_to_bytes(ship_purchase_options_payload)
-        ))
-
-        for datum in json.loads(response.read()):
-            if datum['data'] is not None:
-                if datum['data']['store'] is not None:
-                    if datum['data']['store']['search'] is not None:
-                        search = datum['data']['store']['search']
-                        count = search['count']
-                        if count != len(all_ship_slugs):
-                            # todo: Alert of mismatch slug buying response
-                            print("TODO ALERT")
-
-                        if search['resources'] is not None:
-                            resources = search['resources']
-                            for resource in resources:
-                                if resource is not None:
-                                    if resource['gameItems'] is not None:
-                                        game_items = resource['gameItems']
-                                        for game_item in game_items:
-                                            if game_item is not None:
-                                                if game_item['name'] is not None:
-                                                    if game_item['name'] == 'Lifetime Insurance':
-                                                        price = None
-                                                        price_object = resource['price']
-                                                        if price_object is not None:
-                                                            price = price_object['amount']
-
-                                                        thumbnail = None
-                                                        thumbnail_composer = resource['imageComposer']
-                                                        if thumbnail_composer and len(thumbnail_composer) > 0:
-                                                            thumbnail = thumbnail_composer[0]['url']
-                                                        lti_ships.append(ShipSaleNotificationDetails(
-                                                            name=resource['name'],
-                                                            subtitle=resource['subtitle'],
-                                                            is_warbond=resource['isWarbond'],
-                                                            price_amount_cents=price,
-                                                            shop_url_path=resource['url'],
-                                                            thumbnail_url_path=thumbnail,
-                                                        ))
-
-    if is_last:
-        if lti_ships is None or len(lti_ships) == 0:
-            return []
-        return lti_ships
-    else:
-        lti_ships.extend(get_lti_pledge_ships_page(page=page + 1))
-        return lti_ships
+    for datum in body:
+        search = ((datum.get('data') or {}).get('store') or {}).get('search')
+        if search is None:
+            continue
+        if search.get('count') != expected_count:
+            # todo: Alert of mismatch slug buying response
+            print("TODO ALERT")
+        for resource in search.get('resources') or []:
+            if not resource:
+                continue
+            if not any(item and item.get('name') == 'Lifetime Insurance' for item in resource.get('gameItems') or []):
+                continue
+            thumbnails = resource.get('imageComposer') or []
+            lti_ships.append(ShipSaleNotificationDetails(
+                name=resource.get('name'),
+                subtitle=resource.get('subtitle'),
+                is_warbond=resource.get('isWarbond'),
+                price_amount_cents=(resource.get('price') or {}).get('amount'),
+                shop_url_path=resource.get('url'),
+                thumbnail_url_path=thumbnails[0].get('url') if thumbnails and thumbnails[0] else None,
+            ))
+    return lti_ships
 
 
 def _create_ship_query_payload(limit=20, page=1):
@@ -544,67 +548,48 @@ fragment RSIShipBaseFragment on RSIShip {
 
 
 def send_discord_notification(ships: [ShipSaleNotificationDetails], dryrun: bool):
-    payload = _create_webhook_payload(ships)
-
-    if dryrun:
-        print(json.dumps(payload))
-    else:
-        urllib.request.urlopen(urllib.request.Request(
-            method="POST",
-            url=webhook_uri,
-            headers={
-                'content-type': 'application/json',
-                'User-Agent': 'Mozilla/5.0 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11'
-            },
-            data=data_to_bytes(payload)
-        ))
+    for payload in _create_webhook_payloads(ships):
+        if dryrun:
+            print(json.dumps(payload))
+        else:
+            _post_json(webhook_uri, payload, DISCORD_HEADERS)
 
 
-def _create_webhook_payload(ships):
-    if not ships:
-        return {
-            "content": "There are not currently any ships on sale with LTI.",
-            "embeds": [],
-            "attachments": []
-        }
-
-    embeds = []
-    for ship in ships:
-        title = _determine_title(ship)
-        if title.strip() in ship_ignore_list:
-            continue
-        embeds.append({
-            "title": title,
-            "url": _determine_shop_url(ship),
-            "color": 5814783,
-            "fields": [
-                {
-                    "name": "Price",
-                    "value": _determine_price(ship),
-                    "inline": True
-                },
-                {
-                    "name": "Type",
-                    "value": _ship_type(ship),
-                    "inline": True
-                }
-            ],
-            "image": {
-                "url": _determine_thumbnail_url(ship)
-            }
-        })
-
+def _create_webhook_payloads(ships) -> [dict]:
+    """One message per DISCORD_MAX_EMBEDS ships; only the first message carries the content/role mention."""
+    embeds = [_ship_embed(ship) for ship in ships or [] if _determine_title(ship).strip() not in ship_ignore_list]
     if not embeds:
-        return {
-            "content": "There are not currently any ships on sale with LTI.",
-            "embeds": [],
-            "attachments": []
-        }
+        return [{"content": NO_SHIPS_MESSAGE, "embeds": [], "attachments": []}]
 
+    payloads = []
+    for start in range(0, len(embeds), DISCORD_MAX_EMBEDS):
+        message = {"embeds": embeds[start:start + DISCORD_MAX_EMBEDS], "attachments": []}
+        if start == 0:
+            message["content"] = _determine_content()
+        payloads.append(message)
+    return payloads
+
+
+def _ship_embed(ship):
     return {
-        "content": _determine_content(),
-        "embeds": embeds,
-        "attachments": []
+        "title": _determine_title(ship)[:256],
+        "url": _determine_shop_url(ship),
+        "color": 5814783,
+        "fields": [
+            {
+                "name": "Price",
+                "value": _determine_price(ship),
+                "inline": True
+            },
+            {
+                "name": "Type",
+                "value": _ship_type(ship),
+                "inline": True
+            }
+        ],
+        "image": {
+            "url": _determine_thumbnail_url(ship)
+        }
     }
 
 

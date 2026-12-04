@@ -1,0 +1,59 @@
+name: Live contract
+
+# Calls the real RSI API with the Lambda's own code and checks the response shape.
+# Never a required check: RSI downtime must not block unrelated work. Scheduled runs only start
+# once this file is on the default branch; GitHub pauses schedules after 60 days of repo inactivity.
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      capture:
+        description: Upload raw RSI responses as an artifact (to refresh test fixtures)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-contract
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - name: Live contract tests
+        run: pytest -m live -v
+        env:
+          RSI_CAPTURE_DIR: ${{ inputs.capture && 'captures' || '' }}
+      - name: Upload captures
+        if: always() && inputs.capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsi-captures-${{ github.run_id }}
+          path: captures/
+          retention-days: 14
+      - name: Open or update failure issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create live-contract --color B60205 --force
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --label live-contract --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Still failing: $url"
+          else
+            gh issue create --title "RSI live contract check failing" --label live-contract \
+              --body "The RSI API no longer matches what the Lambda expects (or RSI blocked the runner). Run: $url"
+          fi

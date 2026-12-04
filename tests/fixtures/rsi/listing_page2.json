@@ -1,0 +1,44 @@
+[
+ {
+  "data": {
+   "store": {
+    "listing": {
+     "count": 10,
+     "totalCount": 20,
+     "resources": [
+      {
+       "slug": "2s78y7ttxvu2h"
+      },
+      {
+       "slug": "09rh8efp7eqeu"
+      },
+      {
+       "slug": "4wex3j1dx6w3w"
+      },
+      {
+       "slug": "gs5aoue1akz87"
+      },
+      {
+       "slug": "me7kt19w574vu"
+      },
+      {
+       "slug": "r3030c8b2apiz"
+      },
+      {
+       "slug": "9vyn0edx7a2df"
+      },
+      {
+       "slug": "s1br7mcq5io2b"
+      },
+      {
+       "slug": "zyyhhnfasoorz"
+      },
+      {
+       "slug": "ozwhtqmkwy25s"
+      }
+     ]
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,15 @@
+[{"data": {"store": {"search": {"count": 7, "resources": [
+  null,
+  {"name": "NoItems", "gameItems": null},
+  {"name": "NullItems", "gameItems": [null, {"name": null}]},
+  {"name": "NoPrice", "subtitle": "Package", "isWarbond": false, "url": "/pledge/Packages/NoPrice",
+   "price": null, "imageComposer": [], "gameItems": [{"name": "Lifetime Insurance"}]},
+  {"name": "AbsImage", "subtitle": "Standalone Ships", "isWarbond": false, "url": "/pledge/Standalone-Ships/AbsImage",
+   "price": {"amount": 100}, "imageComposer": [{"url": "https://cdn.example.test/x.jpg"}],
+   "gameItems": [{"name": "Lifetime Insurance"}]},
+  {"name": "Dupe", "subtitle": "Standalone Ships", "isWarbond": false, "url": "/pledge/Standalone-Ships/Dupe",
+   "price": {"amount": 250}, "imageComposer": null,
+   "gameItems": [{"name": "Lifetime Insurance"}, {"name": "Lifetime Insurance"}]},
+  {"name": null, "subtitle": null, "isWarbond": null, "url": null, "price": null, "imageComposer": null,
+   "gameItems": [{"name": "Lifetime Insurance"}]}
+]}}}}]

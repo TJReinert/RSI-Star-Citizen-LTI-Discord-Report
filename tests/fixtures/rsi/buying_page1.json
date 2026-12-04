@@ -1,0 +1,270 @@
+[
+ {
+  "data": {
+   "store": {
+    "search": {
+     "count": 10,
+     "resources": [
+      {
+       "slug": "jiejiw0nanwpq",
+       "name": "Avenger Stalker",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Avenger-Stalker",
+       "price": {
+        "amount": 6000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/8ab3b1c7958533adba5898cbe2c26ec32a29d3d5/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseTiozZrGUkBP1KS3PKvYPfJfezfDBTyiE)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Avenger Stalker"
+        },
+        {
+         "name": "Aeroview Hangar"
+        },
+        {
+         "name": "6 Month Insurance"
+        }
+       ]
+      },
+      {
+       "slug": "529dsioqyraer",
+       "name": "Avenger Titan",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Avenger-Titan",
+       "price": {
+        "amount": 6000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/5a536fe5412375c5c2030c53ddce3aa37936a6ab/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskvt6saXuoAnaUxfEHYamwgZAevTMLjULE)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Avenger Titan"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Aeroview Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "gsdmiqqcy6w3d",
+       "name": "Gladius",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Gladius",
+       "price": {
+        "amount": 9000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/595ee9d63ccfd3997f6fd4d4abeacec95e802c0e/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskkcxtgGTsGAk6BDCMt8JHTDBoQFu7ZW2z)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Gladius"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Aeroview Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "pr8di28gfzs5b",
+       "name": "Arrow",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Arrow",
+       "price": {
+        "amount": 7500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/9c6131a066899daa91517f4bd583a41e5dc49be1/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseuqvP824mXFgnM9MeQPcXsNuwtkUQwSXQ)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Arrow"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "xseu5uljtgqb4",
+       "name": "Ballista  ",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Ballista",
+       "price": {
+        "amount": 14000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/8f48bd8d9f30247ea3fc8adb88660bd240a389be/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResj64a2dwtxF2L9s5TccDRbc2oQt2YLZY4E)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Ballista"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "c5r1wml9g4qi2",
+       "name": "C8R Pisces",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/C8R-Pisces",
+       "price": {
+        "amount": 6500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/e252e934a48f5a5c4748e276ca6ad256341afb21/resize(910,512,cover,EdzpUiLNqyVSVyNPh2ZqYG91w7EqAMQF2HQE7rnjpZYM8bzrQSqCTou3Ur4Ft5tk5QiCaZGMR6TRQWiBhzZMEYuaWnqQtkYP6b4wY)/Star_Citizen_Anvil_C8R_Pisces_DEFAULT_SKU.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "C8R Pisces"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "93zdztxm6jl3z",
+       "name": "C8X Pisces Expedition ",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/C8X-Pisces-Expedition",
+       "price": {
+        "amount": 4500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/ead735df7aaa02c7985ee7490614df7511bcdd10/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjZbCSUWdnfpmEffJvwzU9skusSz6GzjN6)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "C8X Pisces Expedition"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "ryfj4wcojlj9g",
+       "name": "Centurion",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/Centurion",
+       "price": {
+        "amount": 11000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/19b497a2c38160c069b55fb2f1f70c50d709e65b/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResj27nUN9mHvcBJqVXfAwd1Ry5Juo5agzYv)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "Centurion"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Self-Land Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "canhol9gfx5kx",
+       "name": "F7C Hornet Mk II",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/F7C-Hornet-Mk-II",
+       "price": {
+        "amount": 17500
+       },
+       "imageComposer": [
+        {
+         "url": "/i/925c66fab9367fabe1317d8c0826d252ff511a53/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjYYMqSxXsXnhNXjjUrAP1LueWaQAxmSWa)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "F7C Hornet Mk II"
+        },
+        {
+         "name": "6 Month Insurance"
+        },
+        {
+         "name": "Aeroview Hangar"
+        }
+       ]
+      },
+      {
+       "slug": "rnwwjcj0wwod3",
+       "name": "ATLS",
+       "subtitle": "Standalone Ships",
+       "isWarbond": false,
+       "url": "/pledge/Standalone-Ships/ATLS",
+       "price": {
+        "amount": 4000
+       },
+       "imageComposer": [
+        {
+         "url": "/i/31c7d2a1b6a8ae4252c320c76e22dce3458d1dd3/resize(910,512,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseGu5apx7LGD63r6uR2fvCwR8QcNr5kCGW)/source.webp"
+        }
+       ],
+       "gameItems": [
+        {
+         "name": "ATLS"
+        },
+        {
+         "name": "6 Month Insurance"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+]
